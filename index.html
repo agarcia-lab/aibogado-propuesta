@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta AIBOGADO</title>
+<style>
+@font-face{font-family:'Unbounded';src:url('fonts/Unbounded-Variable.woff2') format('woff2');font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Montserrat';src:url('fonts/Montserrat-Variable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Serif Display';src:url('fonts/DMSerifDisplay-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+/* Direccion: brandbook Algoal Growth. Fondos planos, tipografia ancha y pesada, bloques de color solidos, sin sombras ni degradados ni esquinas redondeadas en paneles. Escenario fijo de 1280x720 escalado al visor. */
+:root{
+  --deep-well:#23222C; --petrol:#16384F; --garnet:#390C17; --ww:#F7E8C1; --vermilion:#F25243; --white:#F9F9F8;
+  --dw80:#4D4949; --dw60:#777167; --dw40:#A29885; --dw20:#CCC0A3;
+  --petrol60:#707E7C; --petrol20:#CAC4AA; --garnet60:#83655B; --garnet20:#D0BC9F; --verm60:#F38E74; --verm20:#F5CAA7;
+  --display:'Unbounded','Arial Black',system-ui,sans-serif;
+  --body:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'DM Serif Display',Georgia,serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--deep-well)}
+body{font-family:var(--body);font-weight:300;color:var(--deep-well)}
+#deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory}
+@media (prefers-reduced-motion:no-preference){#deck{scroll-behavior:smooth}}
+.slide{flex:0 0 100%;min-width:0;width:100%;height:100%;position:relative;overflow:hidden;scroll-snap-align:start}
+.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center center}
+.t-light{background:var(--ww);--ink:var(--deep-well);--ink2:var(--dw80);--bul:var(--petrol)}
+.t-dark{background:var(--deep-well);--ink:var(--ww);--ink2:var(--dw20);--bul:var(--vermilion);color:var(--ww)}
+.t-vermilion{background:var(--vermilion);--ink:var(--deep-well);--ink2:var(--deep-well);--stroke:var(--deep-well);--title:var(--deep-well)}
+.t-petrol{background:var(--petrol);--ink:var(--white);--ink2:var(--white);--stroke:var(--white);--title:var(--white);color:var(--white)}
+.t-garnet{background:var(--garnet);--ink:var(--white);--ink2:var(--white);--stroke:var(--white);--title:var(--white);color:var(--white)}
+.t-deep{background:var(--deep-well);--ink:var(--ww);--ink2:var(--ww);--stroke:var(--ww);--title:var(--ww);color:var(--ww)}
+.t-split{background:linear-gradient(90deg,var(--deep-well) 50%,var(--ww) 50%);--ink:var(--ww)}
+.brand{position:absolute;left:64px;bottom:26px;font:300 13px/1 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.brand b{font-weight:700}
+.pg{position:absolute;right:64px;bottom:26px;font:400 12px/1 var(--body);letter-spacing:.08em;color:var(--ink);opacity:.8}
+.t-split .pg{color:var(--deep-well)}
+.ct{position:absolute;left:64px;right:64px;top:50px;bottom:62px;display:flex;flex-direction:column;gap:12px;color:var(--ink)}
+.eyebrow{font:600 12px/16px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+h2{margin:0;font:800 29px/1.18 var(--display);letter-spacing:-.02em;max-width:1120px;color:var(--ink)}
+h3{margin:0;font:800 17px/1.25 var(--display);letter-spacing:-.01em}
+p{margin:0}
+.lead{font:300 18px/1.5 var(--body);color:var(--ink2);max-width:900px}
+.note{font:400 12.5px/1.45 var(--body);color:var(--ink2);max-width:1100px}
+.dl{list-style:none;margin:0;padding:0;display:grid;gap:11px;font:300 16.5px/1.42 var(--body)}
+.dl li{display:grid;grid-template-columns:10px 1fr;column-gap:14px;align-items:start}
+.dl li::before{content:"";width:9px;height:9px;margin-top:7px;background:var(--bul);transform:rotate(45deg)}
+.dl b{font-weight:700}
+.pill{display:inline-flex;align-items:center;padding:6px 14px;border:1.5px solid currentColor;border-radius:999px;font:600 11px/14px var(--display);letter-spacing:.1em;text-transform:uppercase}
+.pill.fill-v{background:var(--vermilion);border-color:var(--vermilion);color:var(--deep-well)}
+.pill.fill-p{background:var(--petrol);border-color:var(--petrol);color:var(--white)}
+.pill.fill-g{background:var(--garnet);border-color:var(--garnet);color:var(--white)}
+.pill.fill-d{background:var(--deep-well);border-color:var(--deep-well);color:var(--ww)}
+.card{padding:18px 22px;border:2px solid var(--deep-well);background:var(--white);color:var(--deep-well)}
+.card.pet{background:var(--petrol);border-color:var(--petrol);color:var(--white)}
+.card.gar{background:var(--garnet);border-color:var(--garnet);color:var(--white)}
+.card.dw{background:var(--deep-well);border-color:var(--deep-well);color:var(--ww)}
+.card.verm{background:var(--vermilion);border-color:var(--vermilion);color:var(--deep-well)}
+.card p{font:300 15.5px/1.45 var(--body)}
+.card h3{margin-bottom:8px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{font:800 40px/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat-l{font:300 15.5px/1.4 var(--body);margin-top:10px}
+table{width:100%;border-collapse:collapse;font:400 14px/1.4 var(--body);background:var(--white);color:var(--deep-well)}
+th{font:600 10.5px/1.3 var(--display);letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:10px 12px;background:var(--deep-well);color:var(--ww)}
+td{padding:9px 12px;border-bottom:1px solid var(--dw20);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;background:var(--petrol20)}
+/* Portada */
+.band{position:absolute;right:0}
+/* Aperturas de seccion */
+.op-num{position:absolute;left:56px;top:34px;font:800 340px/1 var(--display);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px var(--stroke);margin:0}
+.op-title{position:absolute;left:430px;bottom:118px;right:64px;margin:0;font:800 56px/1.05 var(--display);letter-spacing:-.02em;text-transform:uppercase;color:var(--title);max-width:none}
+.op-sub{position:absolute;left:430px;bottom:70px;right:64px;font:300 18px/1.4 var(--body);color:var(--title)}
+/* SVG */
+svg{display:block}
+svg text{font-family:var(--body);fill:var(--deep-well)}
+.st{font-size:15px;font-weight:700}
+.ss{font-size:13.5px;font-weight:400}
+.sh{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:-.01em}
+.el{font-size:12.5px;font-weight:700}
+.tw text,text.tw{fill:var(--white)}
+.tww text,text.tww{fill:var(--ww)}
+.n{fill:var(--white);stroke:var(--deep-well);stroke-width:2}
+.n.pet{fill:var(--petrol);stroke:var(--petrol)}
+.n.gar{fill:var(--garnet);stroke:var(--garnet)}
+.n.verm{fill:var(--vermilion);stroke:var(--vermilion)}
+.n.dw{fill:var(--deep-well);stroke:var(--deep-well)}
+.e{fill:none;stroke:var(--deep-well);stroke-width:2}
+.e.g{stroke:var(--garnet)}
+.e.dash{stroke-dasharray:5 6;stroke:var(--dw60)}
+.ah{fill:var(--deep-well)}
+.ah.g{fill:var(--garnet)}
+.flow{stroke-dasharray:7 9;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-16}}
+.token{fill:var(--deep-well);stroke:var(--ww);stroke-width:2}
+.token.v{fill:var(--vermilion);stroke:var(--deep-well)}
+.fig{margin:0;flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.fig svg{width:100%;height:auto;max-height:100%;flex:0 1 auto;margin:0 auto}
+.fig figcaption{font:400 12.5px/1.45 var(--body);color:var(--ink2);max-width:1100px}
+.ring-p{stroke-dasharray:754;animation:cd 5s linear infinite}
+@keyframes cd{from{stroke-dashoffset:0}to{stroke-dashoffset:754}}
+/* Animacion de entrada: el contenido es visible en reposo; solo se oculta cuando el script esta activo y la diapositiva aun no se ha visto */
+.rise,.grow,.cell,.slidein,.draw{transition-duration:.7s;transition-timing-function:cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms);transition-property:opacity,transform,stroke-dashoffset}
+.js .slide:not(.on) .rise{opacity:0;transform:translateY(24px)}
+.grow{transform-origin:left center}
+.js .slide:not(.on) .grow{transform:scaleX(0)}
+.js .slide:not(.on) .cell{opacity:0}
+.js .slide:not(.on) .slidein{transform:translateX(110%)}
+.draw{stroke-dasharray:1;stroke-dashoffset:0;transition-duration:1.8s}
+.js .slide:not(.on) .draw{stroke-dashoffset:1}
+@media (prefers-reduced-motion:reduce){
+  .js .slide:not(.on) .rise,.js .slide:not(.on) .grow,.js .slide:not(.on) .cell,.js .slide:not(.on) .slidein{opacity:1;transform:none}
+  .js .slide:not(.on) .draw{stroke-dashoffset:0}
+  .rise,.grow,.cell,.slidein,.draw{transition:none}
+  .flow,.ring-p{animation:none}
+  .token{display:none}
+}
+/* Controles */
+.nav{position:fixed;right:16px;bottom:12px;display:flex;gap:8px;align-items:center;background:var(--white);border:2px solid var(--deep-well);border-radius:999px;padding:4px 6px 4px 14px;z-index:6}
+.nav span{font:600 12px var(--display);color:var(--deep-well);font-variant-numeric:tabular-nums;min-width:58px;text-align:center}
+.nav button{font:700 15px/1 var(--display);width:34px;height:34px;border-radius:50%;border:2px solid var(--deep-well);background:var(--ww);color:var(--deep-well);cursor:pointer}
+.nav button:hover{background:var(--vermilion)}
+.nav button:focus-visible{outline:3px solid var(--petrol);outline-offset:2px}
+.progress{position:fixed;left:0;top:0;height:4px;width:0;background:var(--vermilion);z-index:7}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main id="deck" aria-label="Presentación AIBOGADO">
+<section class="slide t-dark" aria-label="Portada"><div class="stage">
+<div class="band slidein" style="top:0;width:380px;height:96px;background:var(--vermilion);--i:0"></div>
+<div class="band slidein" style="top:96px;width:470px;height:72px;background:var(--petrol);--i:1"></div>
+<div class="band slidein" style="top:168px;width:330px;height:104px;background:var(--garnet);--i:2"></div>
+<div class="band slidein" style="top:272px;width:520px;height:56px;background:var(--ww);--i:3"></div>
+<div class="eyebrow rise" style="position:absolute;left:64px;top:372px;--i:2;color:var(--ww)">Propuesta de colaboración</div>
+<h2 class="rise" style="position:absolute;left:60px;top:398px;font-size:118px;line-height:1;letter-spacing:-.03em;--i:3;color:var(--ww)">AIBOGADO</h2>
+<p class="rise" style="position:absolute;left:64px;top:536px;width:780px;font:300 22px/1.45 var(--body);color:var(--dw20);--i:4">Atención legal por WhatsApp, a cualquier hora, y derivación inmediata a un abogado colegiado de la materia.</p>
+<div class="rise" style="position:absolute;left:64px;top:620px;display:flex;gap:12px;--i:5"><span class="pill" style="color:var(--ww)">Álvaro García · Tecnología y crecimiento</span><span class="pill" style="color:var(--ww)">Álvaro Chicharro · Abogado</span></div>
+<div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 01</div></div></section>
+<section class="slide t-vermilion" aria-label="Seccion El producto"><div class="stage"><div class="op-num rise" style="--i:0">01</div><h2 class="op-title rise" style="--i:2">El producto</h2><p class="op-sub rise" style="--i:3">Qué es AIBOGADO y cómo viaja un caso</p><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 02</div></div></section>
+<section class="slide t-split" aria-label="La idea"><div class="stage">
+<div style="position:absolute;left:0;top:0;width:640px;height:720px;padding:84px 64px 80px;color:var(--ww)">
+  <div class="eyebrow rise" style="color:var(--ww)">A quién sirve</div>
+  <ul class="dl" style="--bul:var(--vermilion);margin-top:34px;gap:26px;font-size:18px;color:var(--ww)">
+    <li class="rise" style="--i:1"><div><b>Cliente.</b> Cuenta qué ha pasado por WhatsApp, sin elegir especialidad. Conoce a su abogado y sus honorarios antes de contratar.</div></li>
+    <li class="rise" style="--i:2"><div><b>Abogado.</b> Recibe casos de su materia y su zona, en su horario y a su precio. Sin comisión sobre honorarios.</div></li>
+    <li class="rise" style="--i:3"><div><b>AIBOGADO.</b> Cuota mensual baja y precio fijo por asunto aceptado. No presta servicios jurídicos.</div></li>
+  </ul>
+</div>
+<div style="position:absolute;left:640px;top:0;width:640px;height:720px;padding:84px 64px 80px 72px;display:flex;flex-direction:column;justify-content:center;gap:28px;color:var(--deep-well)">
+  <p class="rise" style="--i:2;font:400 64px/1.05 var(--serif);letter-spacing:-.01em">Cuéntanos qué ha pasado.</p>
+  <p class="rise" style="--i:3;font:300 20px/1.5 var(--body);max-width:460px">Un agente de IA clasifica el caso y un abogado colegiado disponible responde en menos de 2 horas.</p>
+  <div class="rise" style="--i:4"><span class="pill fill-p">WhatsApp · 24/7</span></div>
+</div>
+<div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 03</div></div></section>
+<section class="slide t-light" aria-label="Flujo de un caso"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">01 · El producto</div>
+<h2 class="rise" style="--i:1">Un caso llega al abogado correcto y, si no responde en 2 horas, pasa a otro</h2>
+<figure class="fig rise" style="--i:2">
+<svg viewBox="0 0 1152 400" role="img" aria-label="Flujo de un caso: el cliente escribe por WhatsApp, el agente de IA clasifica, se asigna un abogado y si no responde en 2 horas se reasigna con penalización">
+<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah " d="M0 0L10 5L0 10z"/></marker><marker id="fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah g" d="M0 0L10 5L0 10z"/></marker></defs>
+<g class="node"><rect class="n" x="0" y="40" width="200" height="72"/><text class="st" x="100" y="72" text-anchor="middle" >Cliente escribe</text><text class="st" x="100" y="92" text-anchor="middle" >por WhatsApp</text></g>
+<g class="node tw"><rect class="n pet" x="250" y="40" width="200" height="72"/><text class="st" x="350" y="72" text-anchor="middle" >Agente de IA</text><text class="st" x="350" y="92" text-anchor="middle" >atiende 24/7</text></g>
+<g class="node tw"><rect class="n pet" x="500" y="40" width="200" height="72"/><text class="st" x="600" y="72" text-anchor="middle" >Clasifica materia</text><text class="st" x="600" y="92" text-anchor="middle" >y zona</text></g>
+<g class="dnode"><polygon class="n" points="950,6 1070,76 950,146 830,76"/><text class="st" x="950" y="72" text-anchor="middle" >¿Hay abogado</text><text class="st" x="950" y="92" text-anchor="middle" >disponible?</text></g>
+<g class="node"><rect class="n" x="850" y="200" width="200" height="72"/><text class="st" x="950" y="232" text-anchor="middle" >Asigna abogado</text><text class="st" x="950" y="252" text-anchor="middle" >de la materia</text></g>
+<g class="dnode"><polygon class="n" points="590,166 720,236 590,306 460,236"/><text class="st" x="590" y="232" text-anchor="middle" >¿Responde en</text><text class="st" x="590" y="252" text-anchor="middle" >menos de 2 h?</text></g>
+<g class="node"><rect class="n verm" x="100" y="200" width="250" height="72"/><text class="st" x="225" y="232" text-anchor="middle" >Habla directamente</text><text class="st" x="225" y="252" text-anchor="middle" >con el cliente</text></g>
+<g class="node tw"><rect class="n gar" x="455" y="334" width="270" height="58"/><text class="st" x="590" y="358" text-anchor="middle" >Reasigna a otro abogado</text><text class="st" x="590" y="378" text-anchor="middle" >y aplica penalización</text></g>
+<g>
+<path class="e" d="M200 76H248" marker-end="url(#fa)"/>
+<path class="e" d="M450 76H498" marker-end="url(#fa)"/>
+<path class="e" d="M700 76H828" marker-end="url(#fa)"/>
+<path class="e" d="M950 146V198" marker-end="url(#fa)"/>
+<path class="e" d="M850 236H722" marker-end="url(#fa)"/>
+<path class="e" d="M458 236H352" marker-end="url(#fa)"/>
+<path class="e g" d="M590 306V332" marker-end="url(#fg)"/>
+<path class="e g" d="M725 363H950V274" marker-end="url(#fg)"/>
+</g>
+<path class="e flow" d="M200 76H248M450 76H498M700 76H828" style="stroke:var(--vermilion)"/>
+<circle class="token" r="8"><animateMotion dur="7s" repeatCount="indefinite" path="M100 76H950V236H225"/></circle>
+<text class="el" x="962" y="176" text-anchor="start" >sí</text><text class="el" x="405" y="226" text-anchor="middle" >sí</text><text class="el" x="604" y="322" text-anchor="start" >no</text><text class="el" x="738" y="354" text-anchor="start" >otro abogado</text>
+</svg><figcaption>Si no hay abogado disponible, el agente se lo dice al cliente y le avisa en cuanto lo haya. La respuesta se mide siempre dentro del horario del abogado.</figcaption></figure>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 04</div></div></section>
+<section class="slide t-petrol" aria-label="Seccion La operación"><div class="stage"><div class="op-num rise" style="--i:0">02</div><h2 class="op-title rise" style="--i:2">La operación</h2><p class="op-sub rise" style="--i:3">Compromisos, horarios y cobertura</p><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 05</div></div></section>
+<section class="slide t-light" aria-label="Compromisos"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">02 · La operación</div>
+<h2 class="rise" style="--i:1">Los abogados fijan su horario y se comprometen a responder en menos de 2 horas</h2>
+<div style="display:grid;grid-template-columns:330px 1fr;gap:56px;align-items:center;flex:1;min-height:0">
+  <div class="rise" style="--i:2;display:flex;justify-content:center">
+    <svg viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Contador de 2 horas para la primera respuesta">
+      <circle cx="150" cy="150" r="120" fill="none" stroke="var(--dw20)" stroke-width="18"/>
+      <circle class="ring-p" cx="150" cy="150" r="120" fill="none" stroke="var(--vermilion)" stroke-width="18" transform="rotate(-90 150 150)"/>
+      <text x="150" y="160" text-anchor="middle" style="font:800 54px var(--display);letter-spacing:-.03em">&lt; 2 h</text>
+      <text x="150" y="192" text-anchor="middle" style="font:400 14px var(--body)">primera respuesta</text>
+    </svg>
+  </div>
+  <ul class="dl" style="gap:16px;font-size:17px">
+    <li class="rise" style="--i:3"><div><b>Horario propio.</b> Cada abogado marca sus franjas y fuera de ellas no recibe casos.</div></li>
+    <li class="rise" style="--i:4"><div><b>Menos de 2 horas.</b> Primera respuesta al cliente dentro de su horario.</div></li>
+    <li class="rise" style="--i:5"><div><b>Reasignación automática.</b> Si no responde, el agente avisa al cliente y le asigna otro abogado.</div></li>
+    <li class="rise" style="--i:6"><div><b>Penalización.</b> Propuesta de 15 € por incumplimiento, descontados de la siguiente factura. Importe a definir.</div></li>
+    <li class="rise" style="--i:7"><div><b>Si se repite,</b> pierde prioridad de asignación y, en último extremo, la baja de la red.</div></li>
+  </ul>
+</div>
+<p class="note rise" style="--i:8">Requisitos para entrar: colegiación en vigor, seguro de responsabilidad civil y hoja de encargo con honorarios por escrito.</p>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 06</div></div></section>
+<section class="slide t-light" aria-label="Cobertura"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">02 · La operación</div>
+<h2 class="rise" style="--i:1">Toda España se cubre por capas, no provincia a provincia desde el primer día</h2>
+<div class="grid g3" style="margin-top:4px">
+  <div class="card rise" style="--i:2"><div class="stat"><span class="count" data-to="624">624</span></div><div class="stat-l">combinaciones de 52 provincias y unas 12 materias</div></div>
+  <div class="card rise" style="--i:3"><div class="stat">~<span class="count" data-to="1250">1.250</span></div><div class="stat-l">plazas con 2 abogados por combinación para sostener las 2 horas</div></div>
+  <div class="card pet rise" style="--i:4"><div class="stat">420 a 620</div><div class="stat-l">abogados necesarios si cada uno cubre 2 o 3 materias</div></div>
+</div>
+<figure class="fig rise" style="--i:5;margin-top:6px">
+<svg viewBox="0 0 1152 236" role="img" aria-label="Dos capas de cobertura: online nacional y presencial por provincia, con la regla de al menos 2 abogados activos">
+<defs><marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah " d="M0 0L10 5L0 10z"/></marker></defs>
+<g class="node tw"><rect class="n pet" x="0" y="0" width="760" height="104"/><text class="sh tw" x="24" y="38" text-anchor="start" style="fill:var(--white)">Capa 1 · Online, alcance nacional</text><text class="ss" x="24" y="64" text-anchor="start" style="fill:var(--white)">Cada materia con al menos 2 abogados activos</text><text class="ss" x="24" y="84" text-anchor="start" style="fill:var(--white)">Cubre toda España desde el primer día</text></g>
+<g class="node"><rect class="n" x="0" y="126" width="760" height="104"/><text class="sh" x="24" y="164" text-anchor="start" >Capa 2 · Presencial por provincia</text><text class="ss" x="24" y="190" text-anchor="start" >Se abre cuando hay volumen de conversaciones</text><text class="ss" x="24" y="210" text-anchor="start" >Se decide con los datos del piloto</text></g>
+<g class="dnode"><polygon class="n verm" points="1000,40 1110,115 1000,190 890,115"/><text class="st" x="1000" y="104" text-anchor="middle" >¿Al menos 2</text><text class="st" x="1000" y="122" text-anchor="middle" >abogados</text><text class="st" x="1000" y="140" text-anchor="middle" >activos?</text></g>
+<path class="e" d="M762 52H826V115H888" marker-end="url(#ca)"/>
+<path class="e" d="M762 178H826V115" />
+<circle class="token" r="7"><animateMotion dur="5s" repeatCount="indefinite" path="M0 52H826V115H890"/></circle>
+<text class="el" x="1000" y="220" text-anchor="middle" >Si no, no se abre</text>
+</svg><figcaption>Cálculo propio con 12 materias de ejemplo. La regla evita prometer 2 horas donde no hay abogados para cumplirlo.</figcaption></figure>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 07</div></div></section>
+<section class="slide t-garnet" aria-label="Seccion El dinero"><div class="stage"><div class="op-num rise" style="--i:0">03</div><h2 class="op-title rise" style="--i:2">El dinero</h2><p class="op-sub rise" style="--i:3">Ingresos, costes, escenarios y caja</p><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 08</div></div></section>
+<section class="slide t-light" aria-label="Modelo de ingresos"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">03 · El dinero</div>
+<h2 class="rise" style="--i:1">El abogado paga una cuota y un precio fijo por asunto, y cobra sus honorarios directamente al cliente</h2>
+<figure class="fig rise" style="--i:2">
+<svg viewBox="0 0 1152 360" role="img" aria-label="Flujo de dinero: el cliente paga honorarios al abogado, el abogado paga cuota y precio por asunto a AIBOGADO, sin comisión sobre honorarios">
+<defs><marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah " d="M0 0L10 5L0 10z"/></marker></defs>
+<g class="node tw"><rect class="n pet" x="436" y="4" width="280" height="84"/><text class="sh" x="576" y="42" text-anchor="middle" style="fill:var(--white)">AIBOGADO</text><text class="ss" x="576" y="66" text-anchor="middle" style="fill:var(--white)">Agente de IA y plataforma</text></g>
+<g class="node"><rect class="n" x="0" y="250" width="250" height="90"/><text class="st" x="125" y="290" text-anchor="middle" >Cliente</text><text class="ss" x="125" y="314" text-anchor="middle" >Consulta gratis</text></g>
+<g class="node"><rect class="n" x="902" y="250" width="250" height="90"/><text class="st" x="1027" y="290" text-anchor="middle" >Abogado colegiado</text><text class="ss" x="1027" y="314" text-anchor="middle" >Fija sus honorarios</text></g>
+<g class="node tw"><rect class="n gar" x="330" y="128" width="250" height="64"/><text class="st" x="455" y="156" text-anchor="middle" style="fill:var(--white)">Sin comisión</text><text class="st" x="455" y="176" text-anchor="middle" style="fill:var(--white)">sobre honorarios</text></g>
+<path class="e" d="M125 248V46H434" marker-end="url(#ma)"/>
+<path class="e" d="M718 46H1027V248" marker-end="url(#ma)"/>
+<path class="e" d="M902 272H640V90" marker-end="url(#ma)"/>
+<path class="e" d="M252 312H900" marker-start="url(#ma)" marker-end="url(#ma)"/>
+<circle class="token v" r="8"><animateMotion dur="5s" repeatCount="indefinite" path="M125 250V46H434"/></circle>
+<circle class="token" r="8"><animateMotion dur="5.5s" begin="1s" repeatCount="indefinite" path="M718 46H1027V248"/></circle>
+<circle class="token v" r="8"><animateMotion dur="5s" begin="2s" repeatCount="indefinite" path="M902 272H640V90"/></circle>
+<circle class="token" r="8"><animateMotion dur="6s" begin="0.5s" repeatCount="indefinite" path="M900 312H252"/></circle>
+<text class="el" x="140" y="150" text-anchor="start" >escribe por WhatsApp</text><text class="el" x="740" y="34" text-anchor="start" >casos cualificados</text><text class="el" x="654" y="196" text-anchor="start" >cuota 39 €/mes</text><text class="el" x="654" y="216" text-anchor="start" >+ 40 € por asunto aceptado</text><text class="el" x="576" y="340" text-anchor="middle" >honorarios pactados entre cliente y abogado</text>
+</svg><figcaption>Cuota baja y precio fijo por asunto evitan el porcentaje sobre honorarios, que es la parte con más riesgo deontológico. El importe por asunto puede variar por materia.</figcaption></figure>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 09</div></div></section>
+<section class="slide t-light" aria-label="Reparto de aportaciones"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">03 · El dinero</div>
+<h2 class="rise" style="--i:1">Álvaro García desarrolla el producto y Álvaro Chicharro asume la revisión jurídica</h2>
+<figure class="fig rise" style="--i:2">
+<svg viewBox="0 0 1152 390" role="img" aria-label="Reparto: Álvaro García desarrolla el producto, Álvaro Chicharro asume la revisión jurídica y en caja solo se paga el mantenimiento de plataformas">
+<defs><marker id="ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah " d="M0 0L10 5L0 10z"/></marker></defs>
+<g class="node tw"><rect class="n pet" x="0" y="0" width="380" height="250"/><text class="sh" x="24" y="44" text-anchor="start" style="fill:var(--white)">Álvaro García desarrolla</text><text class="ss" x="24" y="90" text-anchor="start" style="fill:var(--white)">Marca y web</text><text class="ss" x="24" y="116" text-anchor="start" style="fill:var(--white)">Agente de IA en WhatsApp</text><text class="ss" x="24" y="142" text-anchor="start" style="fill:var(--white)">Automatizaciones</text><text class="ss" x="24" y="168" text-anchor="start" style="fill:var(--white)">Plataforma de abogados</text><text class="st" x="24" y="214" text-anchor="start" style="fill:var(--white)">Valor estimado: 8.000 €</text><text class="ss" x="24" y="236" text-anchor="start" style="fill:var(--white)">Aportación en especie, sin caja</text></g>
+<g class="node tw"><rect class="n gar" x="772" y="0" width="380" height="250"/><text class="sh" x="796" y="44" text-anchor="start" style="fill:var(--white)">Álvaro Chicharro asume</text><text class="ss" x="796" y="90" text-anchor="start" style="fill:var(--white)">Revisión deontológica del modelo</text><text class="ss" x="796" y="116" text-anchor="start" style="fill:var(--white)">Revisión de RGPD y textos legales</text><text class="ss" x="796" y="142" text-anchor="start" style="fill:var(--white)">Condiciones para los abogados</text><text class="st" x="796" y="214" text-anchor="start" style="fill:var(--white)">Valor estimado: 4.000 €</text><text class="ss" x="796" y="236" text-anchor="start" style="fill:var(--white)">Aportación en especie, sin caja</text></g>
+<g class="node tww"><rect class="n dw" x="440" y="75" width="272" height="100"/><text class="sh" x="576" y="118" text-anchor="middle" style="fill:var(--ww)">AIBOGADO</text><text class="ss" x="576" y="144" text-anchor="middle" style="fill:var(--ww)">Producto listo y validado</text></g>
+<g class="node"><rect class="n" x="296" y="272" width="560" height="110"/><text class="sh" x="576" y="308" text-anchor="middle" >Lo único que cuesta en caja</text><text class="ss" x="576" y="338" text-anchor="middle" >Mantenimiento de plataformas: Supabase,</text><text class="ss" x="576" y="360" text-anchor="middle" >automatizaciones, WhatsApp API y dominio</text></g>
+<path class="e" d="M382 125H438" marker-end="url(#ra)"/>
+<path class="e" d="M770 125H714" marker-end="url(#ra)"/>
+<path class="e" d="M576 177V270" marker-end="url(#ra)"/>
+<circle class="token v" r="7"><animateMotion dur="3.5s" repeatCount="indefinite" path="M382 125H438"/></circle>
+<circle class="token v" r="7"><animateMotion dur="3.5s" begin="1s" repeatCount="indefinite" path="M770 125H714"/></circle>
+</svg><figcaption>Los valores son estimaciones de lo que costaría contratarlo fuera. Quedan por acordar entre los dos el reparto societario, la captación de abogados fundadores y la operación diaria.</figcaption></figure>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 10</div></div></section>
+<section class="slide t-light" aria-label="Costes"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">03 · El dinero</div>
+<h2 class="rise" style="--i:1">La caja inicial baja a 3.000 € porque desarrollo y revisión jurídica se aportan en especie</h2>
+<div class="grid g2" style="gap:24px;align-items:start;margin-top:6px">
+<div class="rise" style="--i:2"><table>
+<thead><tr><th style="width:38%">Inversión inicial</th><th style="width:22%">Quién</th><th class="n">Valor</th><th class="n">Caja</th></tr></thead>
+<tbody>
+<tr><td>Agente, automatizaciones y plataforma</td><td>García</td><td class="n">6.000 €</td><td class="n">0 €</td></tr>
+<tr><td>Marca y web</td><td>García</td><td class="n">2.000 €</td><td class="n">0 €</td></tr>
+<tr><td>Revisión deontológica y RGPD</td><td>Chicharro</td><td class="n">4.000 €</td><td class="n">0 €</td></tr>
+<tr><td>Puesta en marcha: sociedad, dominios, WhatsApp API y pruebas</td><td>Ambos</td><td class="n">3.000 €</td><td class="n">3.000 €</td></tr>
+<tr class="tot"><td>Total</td><td></td><td class="n">15.000 €</td><td class="n">3.000 €</td></tr>
+</tbody></table></div>
+<div class="rise" style="--i:3"><table>
+<thead><tr><th style="width:34%">Costes del mes 12</th><th class="n">Pesimista</th><th class="n">Realista</th><th class="n">Optimista</th></tr></thead>
+<tbody>
+<tr><td>Captación (SEO y anuncios)</td><td class="n">4.800 €</td><td class="n">7.000 €</td><td class="n">12.500 €</td></tr>
+<tr><td>IA y WhatsApp</td><td class="n">240 €</td><td class="n">800 €</td><td class="n">2.000 €</td></tr>
+<tr><td>Operaciones</td><td class="n">2.500 €</td><td class="n">6.500 €</td><td class="n">12.000 €</td></tr>
+<tr><td>Mantenimiento de plataformas</td><td class="n">250 €</td><td class="n">400 €</td><td class="n">800 €</td></tr>
+<tr class="tot"><td>Total al mes</td><td class="n">7.790 €</td><td class="n">14.700 €</td><td class="n">27.300 €</td></tr>
+</tbody></table></div>
+</div>
+<p class="note rise" style="--i:4;margin-top:8px">Hipótesis de trabajo, no datos de mercado. El mantenimiento de plataformas es una estimación a confirmar con las tarifas reales. No incluye retribución a los socios, impuestos ni los honorarios de los abogados. Operaciones son personas contratadas para atender a abogados y clientes cuando crece el volumen.</p>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 11</div></div></section>
+<section class="slide t-light" aria-label="Escenarios"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">03 · El dinero</div>
+<h2 class="rise" style="--i:1">En el escenario realista, el mes 12 deja +750 €</h2>
+<div class="grid g3" style="flex:1;min-height:0;margin-top:6px"><div class="card gar rise" style="--i:2;display:flex;flex-direction:column;gap:10px;padding:22px 24px"><span class="pill" style="align-self:flex-start;color:inherit">Pesimista</span><div class="stat" style="font-size:36px;margin-top:6px"><span class="count" data-to="-3530" data-sign="1" data-suf=" €">−3.530 €</span></div><div style="font:400 14px/1.3 var(--body);margin-bottom:6px">resultado del mes 12</div><ul class="dl" style="--bul:currentColor;gap:0;font-size:15px"><li style="margin-bottom:7px">600 conversaciones al mes</li><li style="margin-bottom:7px">8 % acaban en asunto aceptado</li><li style="margin-bottom:7px">60 abogados de pago</li><li style="margin-bottom:7px">Cumplen las 2 h el 70 %</li><li style="margin-bottom:7px">Ingresos 4.260 €, costes 7.790 €</li></ul></div><div class="card pet rise" style="--i:3;display:flex;flex-direction:column;gap:10px;padding:22px 24px"><span class="pill" style="align-self:flex-start;color:inherit">Realista</span><div class="stat" style="font-size:36px;margin-top:6px"><span class="count" data-to="750" data-sign="1" data-suf=" €">+750 €</span></div><div style="font:400 14px/1.3 var(--body);margin-bottom:6px">resultado del mes 12</div><ul class="dl" style="--bul:currentColor;gap:0;font-size:15px"><li style="margin-bottom:7px">2.000 conversaciones al mes</li><li style="margin-bottom:7px">12 % acaban en asunto aceptado</li><li style="margin-bottom:7px">150 abogados de pago</li><li style="margin-bottom:7px">Cumplen las 2 h el 85 %</li><li style="margin-bottom:7px">Ingresos 15.450 €, costes 14.700 €</li></ul></div><div class="card dw rise" style="--i:4;display:flex;flex-direction:column;gap:10px;padding:22px 24px"><span class="pill" style="align-self:flex-start;color:inherit">Optimista</span><div class="stat" style="font-size:36px;margin-top:6px"><span class="count" data-to="16400" data-sign="1" data-suf=" €">+16.400 €</span></div><div style="font:400 14px/1.3 var(--body);margin-bottom:6px">resultado del mes 12</div><ul class="dl" style="--bul:currentColor;gap:0;font-size:15px"><li style="margin-bottom:7px">5.000 conversaciones al mes</li><li style="margin-bottom:7px">16 % acaban en asunto aceptado</li><li style="margin-bottom:7px">300 abogados de pago</li><li style="margin-bottom:7px">Cumplen las 2 h el 95 %</li><li style="margin-bottom:7px">Ingresos 43.700 €, costes 27.300 €</li></ul></div></div>
+<p class="note rise" style="--i:5">Cuota de 39 € al mes por abogado y 40 € por asunto aceptado en los tres escenarios. Un asunto aceptado es un caso que un abogado acepta tras la derivación del agente. Hipótesis de trabajo, no datos de mercado.</p>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 12</div></div></section>
+<section class="slide t-light" aria-label="Caja acumulada"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">03 · El dinero</div>
+<h2 class="rise" style="--i:1">Con inversión baja, la caja máxima que hay que financiar ronda los 6.500 €</h2>
+<figure class="fig rise" style="--i:2"><svg id="cashchart" viewBox="0 0 1152 400" role="img" aria-label="Resultado acumulado mensual de los tres escenarios durante 12 meses"></svg>
+<figcaption>Resultado acumulado por mes, con la puesta en marcha de 3.000 €. Inversión baja: se empieza con 1.000 € al mes en anuncios y solo se reinvierte la mitad de lo que ingresa, hasta un máximo de 4.000 €. Los socios hacen las operaciones al principio y los abogados fundadores no pagan los 3 primeros meses. Los otros tres escenarios son el modelo de gasto completo, como referencia. Hipótesis de trabajo.</figcaption></figure>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 13</div></div></section>
+<section class="slide t-deep" aria-label="Seccion La adquisición"><div class="stage"><div class="op-num rise" style="--i:0">04</div><h2 class="op-title rise" style="--i:2">La adquisición</h2><p class="op-sub rise" style="--i:3">Cómo conseguimos abogados y clientes con necesidad</p><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 14</div></div></section>
+<section class="slide t-light" aria-label="Planteamiento de adquisición"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">04 · La adquisición</div>
+<h2 class="rise" style="--i:1">Primero abogados, después clientes: nunca anunciamos una materia sin abogados que la cubran</h2>
+<figure class="fig rise" style="--i:2;margin-top:6px">
+<svg viewBox="0 0 1152 380" role="img" aria-label="Ciclo de adquisición: abogados fundadores, apertura de la materia, captación de clientes y datos para escalar">
+<defs><marker id="wa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah " d="M0 0L10 5L0 10z"/></marker></defs>
+<g class="node tw"><rect class="n pet" x="0" y="0" width="470" height="110"/><text class="sh" x="24" y="36" text-anchor="start" style="fill:var(--white)">1 · Abogados</text><text class="ss" x="24" y="66" text-anchor="start" style="fill:var(--white)">Entran abogados fundadores en una</text><text class="ss" x="24" y="88" text-anchor="start" style="fill:var(--white)">materia y provincia.</text></g>
+<g class="node"><rect class="n" x="682" y="0" width="470" height="110"/><text class="sh" x="706" y="36" text-anchor="start" >2 · Se abre</text><text class="ss" x="706" y="66" text-anchor="start" >Con al menos 2 abogados activos y</text><text class="ss" x="706" y="88" text-anchor="start" >respuesta en 2 h, se abre la materia.</text></g>
+<g class="node tw"><rect class="n gar" x="682" y="250" width="470" height="110"/><text class="sh" x="706" y="286" text-anchor="start" style="fill:var(--white)">3 · Clientes</text><text class="ss" x="706" y="316" text-anchor="start" style="fill:var(--white)">Captamos clientes con necesidad solo</text><text class="ss" x="706" y="338" text-anchor="start" style="fill:var(--white)">en esa materia y provincia.</text></g>
+<g class="node tww"><rect class="n dw" x="0" y="250" width="470" height="110"/><text class="sh" x="24" y="286" text-anchor="start" style="fill:var(--ww)">4 · Datos</text><text class="ss" x="24" y="316" text-anchor="start" style="fill:var(--ww)">Medimos conversión, reseñas y coste</text><text class="ss" x="24" y="338" text-anchor="start" style="fill:var(--ww)">por asunto para decidir dónde escalar.</text></g>
+<path class="e" d="M472 55H680" marker-end="url(#wa)"/>
+<path class="e" d="M917 112V248" marker-end="url(#wa)"/>
+<path class="e" d="M680 305H472" marker-end="url(#wa)"/>
+<path class="e" d="M235 248V112" marker-end="url(#wa)"/>
+<circle class="token v" r="9"><animateMotion dur="9s" repeatCount="indefinite" path="M235 55H917V305H235Z"/></circle>
+<text class="sh" x="576" y="168" text-anchor="middle" style="font-size:13px">Cada vuelta</text><text class="sh" x="576" y="190" text-anchor="middle" style="font-size:13px">abre una materia</text><text class="sh" x="576" y="212" text-anchor="middle" style="font-size:13px">o una provincia</text>
+</svg><figcaption>Son dos mercados con un orden fijo. La oferta de abogados se construye materia a materia y la demanda de clientes se activa solo donde ya hay quien responda.</figcaption></figure>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 15</div></div></section>
+<section class="slide t-light" aria-label="Captar abogados"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">04 · Captar abogados</div>
+<h2 class="rise" style="--i:1">Abogados: empezar por la red personal y escalar con campañas dirigidas</h2>
+<div class="grid g2" style="gap:20px;flex:1;min-height:0;margin-top:6px">
+  <div class="card pet rise" style="--i:2;display:flex;flex-direction:column;gap:14px;padding:22px 26px">
+    <div style="display:flex;gap:10px;align-items:center"><span class="pill fill-v">Inicio</span><span style="font:400 13px var(--body)">Meses 1 a 3 · poco presupuesto</span></div>
+    <ul class="dl" style="--bul:var(--vermilion);font-size:15.5px;gap:10px">
+      <li><div><b>Red de Álvaro Chicharro:</b> compañeros de promoción, colegas y grupos de abogados.</div></li>
+      <li><div><b>Mensaje uno a uno</b> con la propuesta y 3 meses de cuota gratis.</div></li>
+      <li><div><b>LinkedIn orgánico</b> de los dos socios contando el proyecto.</div></li>
+      <li><div><b>Referidos:</b> cada abogado fundador trae a otro y gana un mes extra gratis (propuesta).</div></li>
+    </ul>
+    <div style="margin-top:auto;font:700 14px/1.4 var(--body);border-top:1px solid var(--white);padding-top:12px">Meta: 20 abogados fundadores en 90 días · Caja: 0 €</div>
+  </div>
+  <div class="card dw rise" style="--i:3;display:flex;flex-direction:column;gap:14px;padding:22px 26px">
+    <div style="display:flex;gap:10px;align-items:center"><span class="pill" style="color:var(--ww)">Escalada</span><span style="font:400 13px var(--body)">Meses 4 a 12 · con datos del piloto</span></div>
+    <ul class="dl" style="--bul:var(--vermilion);font-size:15.5px;gap:10px">
+      <li><div><b>LinkedIn Ads</b> segmentado por especialidad y provincia.</div></li>
+      <li><div><b>Página "Únete a la red"</b> con formulario de alta y verificación de colegiación.</div></li>
+      <li><div><b>Acuerdos</b> con despachos pequeños y colegios profesionales.</div></li>
+      <li><div><b>Programa de referidos</b> con premio por abogado que llega a estar activo.</div></li>
+    </ul>
+    <div style="margin-top:auto;font:700 14px/1.4 var(--body);border-top:1px solid var(--ww);padding-top:12px">Meta: 150 abogados de pago en 12 meses (realista)</div>
+  </div>
+</div>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 16</div></div></section>
+<section class="slide t-light" aria-label="Captar clientes"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">04 · Captar clientes</div>
+<h2 class="rise" style="--i:1">Clientes: tres palancas que acaban en el mismo WhatsApp</h2>
+<figure class="fig rise" style="--i:2;margin-top:8px">
+<svg viewBox="0 0 1152 380" role="img" aria-label="Tres palancas de captación de clientes que acaban en el mismo WhatsApp, el agente de IA y el abogado">
+<defs><marker id="la" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah " d="M0 0L10 5L0 10z"/></marker></defs>
+<g class="node"><rect class="n" x="0" y="0" width="340" height="96"/><text class="sh" x="24" y="40" text-anchor="start" >Orgánico</text><text class="ss" x="24" y="66" text-anchor="start" >SEO y contenido por problema y ciudad</text></g>
+<g class="node tw"><rect class="n pet" x="0" y="142" width="340" height="96"/><text class="sh" x="24" y="182" text-anchor="start" style="fill:var(--white)">ADS y campañas</text><text class="ss" x="24" y="208" text-anchor="start" style="fill:var(--white)">Meta Ads y Google Ads</text></g>
+<g class="node tw"><rect class="n gar" x="0" y="284" width="340" height="96"/><text class="sh" x="24" y="324" text-anchor="start" style="fill:var(--white)">MKT</text><text class="ss" x="24" y="350" text-anchor="start" style="fill:var(--white)">Marca, reseñas, recontacto y referidos</text></g>
+<g class="node"><rect class="n verm" x="460" y="142" width="190" height="96"/><text class="sh" x="555" y="186" text-anchor="middle" >WhatsApp</text><text class="ss" x="555" y="210" text-anchor="middle" >abierto 24/7</text></g>
+<g class="node tw"><rect class="n pet" x="700" y="142" width="190" height="96"/><text class="sh" x="795" y="186" text-anchor="middle" style="fill:var(--white)">Agente de IA</text><text class="ss" x="795" y="210" text-anchor="middle" style="fill:var(--white)">clasifica el caso</text></g>
+<g class="node"><rect class="n" x="942" y="142" width="190" height="96"/><text class="sh" x="1037" y="186" text-anchor="middle" >Abogado</text><text class="ss" x="1037" y="210" text-anchor="middle" >responde en 2 h</text></g>
+<path class="e" d="M340 48H410V190H458" marker-end="url(#la)"/>
+<path class="e" d="M340 190H458" marker-end="url(#la)"/>
+<path class="e" d="M340 332H410V190"/>
+<path class="e" d="M650 190H698" marker-end="url(#la)"/>
+<path class="e" d="M890 190H940" marker-end="url(#la)"/>
+<circle class="token" r="8"><animateMotion dur="5s" repeatCount="indefinite" path="M340 48H410V190H940"/></circle>
+<circle class="token" r="8"><animateMotion dur="5s" begin="1.6s" repeatCount="indefinite" path="M340 190H940"/></circle>
+<circle class="token" r="8"><animateMotion dur="5s" begin="3.2s" repeatCount="indefinite" path="M340 332H410V190H940"/></circle>
+</svg><figcaption>Todo lo que atrae a un cliente termina en una conversación con el agente. Así medimos cada palanca con la misma métrica: coste por asunto aceptado.</figcaption></figure>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 17</div></div></section>
+<section class="slide t-light" aria-label="Parte orgánica"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">04 · Captar clientes · Orgánico</div>
+<h2 class="rise" style="--i:1">Parte orgánica: SEO y contenido por problema y ciudad</h2>
+<div style="display:grid;grid-template-columns:1fr 520px;gap:48px;flex:1;min-height:0;align-items:start;margin-top:6px">
+  <ul class="dl" style="gap:15px;font-size:16.5px">
+    <li class="rise" style="--i:2"><div><b>Páginas por problema y ciudad</b> ("abogado de despidos en Valencia"), publicadas solo donde hay abogados activos.</div></li>
+    <li class="rise" style="--i:3"><div><b>Guías por materia</b> revisadas y firmadas por Álvaro Chicharro para ganar confianza.</div></li>
+    <li class="rise" style="--i:4"><div><b>Contenido corto</b> en Instagram, TikTok y YouTube Shorts con casos reales sin datos personales.</div></li>
+    <li class="rise" style="--i:5"><div><b>Botón de WhatsApp</b> directo en cada página y en cada vídeo.</div></li>
+    <li class="rise" style="--i:6"><div><b>Paciencia:</b> el SEO tarda. En el escenario realista empieza a notarse entre el mes 5 y el 6, y baja el coste por conversación de 8 € a 3,50 €.</div></li>
+  </ul>
+  <figure class="rise" style="--i:3;margin:0">
+<svg viewBox="0 0 520 340" role="img" aria-label="Ejemplo ilustrativo de combinaciones de materia y provincia: solo se publican las abiertas">
+<text class="el" x="140" y="20" text-anchor="middle" >MAD</text><text class="el" x="188" y="20" text-anchor="middle" >BCN</text><text class="el" x="236" y="20" text-anchor="middle" >VLC</text><text class="el" x="284" y="20" text-anchor="middle" >SVQ</text><text class="el" x="332" y="20" text-anchor="middle" >ZGZ</text><text class="el" x="380" y="20" text-anchor="middle" >AGP</text><text class="el" x="428" y="20" text-anchor="middle" >BIO</text><text class="el" x="476" y="20" text-anchor="middle" >ALC</text><text class="ss" x="0" y="55" text-anchor="start" >Despido</text><rect class="cell n pet" style="--i:2" x="120" y="32" width="40" height="38"/><rect class="cell n pet" style="--i:2" x="168" y="32" width="40" height="38"/><rect class="cell n pet" style="--i:3" x="216" y="32" width="40" height="38"/><rect class="cell n pet" style="--i:3" x="264" y="32" width="40" height="38"/><rect class="cell" style="--i:4;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="312" y="32" width="40" height="38"/><rect class="cell" style="--i:4;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="360" y="32" width="40" height="38"/><rect class="cell" style="--i:5;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="408" y="32" width="40" height="38"/><rect class="cell" style="--i:5;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="456" y="32" width="40" height="38"/><text class="ss" x="0" y="101" text-anchor="start" >Incapacidad</text><rect class="cell n pet" style="--i:6" x="120" y="78" width="40" height="38"/><rect class="cell n pet" style="--i:6" x="168" y="78" width="40" height="38"/><rect class="cell n pet" style="--i:7" x="216" y="78" width="40" height="38"/><rect class="cell" style="--i:7;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="264" y="78" width="40" height="38"/><rect class="cell" style="--i:8;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="312" y="78" width="40" height="38"/><rect class="cell" style="--i:8;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="360" y="78" width="40" height="38"/><rect class="cell" style="--i:9;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="408" y="78" width="40" height="38"/><rect class="cell" style="--i:9;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="456" y="78" width="40" height="38"/><text class="ss" x="0" y="147" text-anchor="start" >Divorcio</text><rect class="cell n pet" style="--i:10" x="120" y="124" width="40" height="38"/><rect class="cell n pet" style="--i:10" x="168" y="124" width="40" height="38"/><rect class="cell" style="--i:11;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="216" y="124" width="40" height="38"/><rect class="cell" style="--i:11;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="264" y="124" width="40" height="38"/><rect class="cell" style="--i:12;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="312" y="124" width="40" height="38"/><rect class="cell" style="--i:12;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="360" y="124" width="40" height="38"/><rect class="cell" style="--i:13;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="408" y="124" width="40" height="38"/><rect class="cell" style="--i:13;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="456" y="124" width="40" height="38"/><text class="ss" x="0" y="193" text-anchor="start" >Deudas</text><rect class="cell n pet" style="--i:14" x="120" y="170" width="40" height="38"/><rect class="cell n pet" style="--i:14" x="168" y="170" width="40" height="38"/><rect class="cell n pet" style="--i:15" x="216" y="170" width="40" height="38"/><rect class="cell" style="--i:15;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="264" y="170" width="40" height="38"/><rect class="cell" style="--i:16;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="312" y="170" width="40" height="38"/><rect class="cell" style="--i:16;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="360" y="170" width="40" height="38"/><rect class="cell" style="--i:17;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="408" y="170" width="40" height="38"/><rect class="cell" style="--i:17;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="456" y="170" width="40" height="38"/><text class="ss" x="0" y="239" text-anchor="start" >Herencias</text><rect class="cell n pet" style="--i:18" x="120" y="216" width="40" height="38"/><rect class="cell" style="--i:18;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="168" y="216" width="40" height="38"/><rect class="cell" style="--i:19;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="216" y="216" width="40" height="38"/><rect class="cell" style="--i:19;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="264" y="216" width="40" height="38"/><rect class="cell" style="--i:20;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="312" y="216" width="40" height="38"/><rect class="cell" style="--i:20;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="360" y="216" width="40" height="38"/><rect class="cell" style="--i:21;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="408" y="216" width="40" height="38"/><rect class="cell" style="--i:21;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="456" y="216" width="40" height="38"/><text class="ss" x="0" y="285" text-anchor="start" >Penal</text><rect class="cell n pet" style="--i:22" x="120" y="262" width="40" height="38"/><rect class="cell" style="--i:22;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="168" y="262" width="40" height="38"/><rect class="cell" style="--i:23;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="216" y="262" width="40" height="38"/><rect class="cell" style="--i:23;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="264" y="262" width="40" height="38"/><rect class="cell" style="--i:24;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="312" y="262" width="40" height="38"/><rect class="cell" style="--i:24;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="360" y="262" width="40" height="38"/><rect class="cell" style="--i:25;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="408" y="262" width="40" height="38"/><rect class="cell" style="--i:25;fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:4 4" x="456" y="262" width="40" height="38"/>
+<rect x="120" y="318" width="14" height="14" class="n pet"/><text class="ss" x="142" y="330" text-anchor="start" >Abierta: se publica</text>
+<rect x="300" y="318" width="14" height="14" style="fill:none;stroke:var(--dw40);stroke-width:1.5;stroke-dasharray:3 3"/><text class="ss" x="322" y="330" text-anchor="start" >Cerrada: sin página</text>
+</svg><figcaption style="font:400 12.5px/1.4 var(--body);margin-top:6px">Ejemplo ilustrativo: 6 materias por 8 provincias.</figcaption></figure>
+</div>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 18</div></div></section>
+<section class="slide t-light" aria-label="ADS y campañas"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">04 · Captar clientes · ADS y campañas</div>
+<h2 class="rise" style="--i:1">ADS y campañas: pocas campañas, medidas hasta el asunto aceptado</h2>
+<div style="display:grid;grid-template-columns:500px 1fr;gap:44px;flex:1;min-height:0;margin-top:6px">
+  <div style="display:flex;flex-direction:column;gap:18px">
+    <div class="rise" style="--i:2"><span class="pill fill-v">Inicio</span>
+      <ul class="dl" style="margin-top:12px;font-size:15.5px;gap:8px">
+        <li><div>1 materia en 1 provincia.</div></li>
+        <li><div>Meta Ads con clic a WhatsApp, de 600 a 1.000 € al mes.</div></li>
+        <li><div>Objetivo: 8 € o menos por conversación.</div></li>
+      </ul></div>
+    <div class="rise" style="--i:3"><span class="pill fill-d">Escalada</span>
+      <ul class="dl" style="margin-top:12px;font-size:15.5px;gap:8px">
+        <li><div>Duplicar lo que funciona por materia y provincia.</div></li>
+        <li><div>Añadir Google Ads de búsqueda y remarketing.</div></li>
+        <li><div>Hasta 7.000 € al mes de captación en el mes 12 (realista), a 3,50 € por conversación.</div></li>
+      </ul></div>
+    <p class="note rise" style="--i:4">Regla: solo se anuncia una materia donde hay al menos 2 abogados activos, y se pausa si menos del 85 % responde en 2 horas.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <div class="eyebrow rise" style="--i:2">Ejemplo con 800 € al mes de anuncios</div>
+    <div style="display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;align-items:center;gap:0" class="rise">
+      <div class="card" style="padding:16px 14px;text-align:center"><div class="stat" style="font-size:30px"><span class="count" data-to="800">800</span> €</div><div class="stat-l" style="font-size:13.5px;margin-top:8px">en anuncios</div></div>
+      <div style="text-align:center;font:800 18px var(--display)">→</div>
+      <div class="card" style="padding:16px 14px;text-align:center"><div class="stat" style="font-size:30px"><span class="count" data-to="100">100</span></div><div class="stat-l" style="font-size:13.5px;margin-top:8px">conversaciones a 8 €</div></div>
+      <div style="text-align:center;font:800 18px var(--display)">→</div>
+      <div class="card pet" style="padding:16px 14px;text-align:center"><div class="stat" style="font-size:30px"><span class="count" data-to="12">12</span></div><div class="stat-l" style="font-size:13.5px;margin-top:8px">asuntos aceptados al 12 %</div></div>
+    </div>
+    <div class="rise" style="--i:5">
+      <div style="font:700 14px var(--body);margin-bottom:6px">Captación por asunto: 67 €</div>
+      <div style="height:30px;background:var(--garnet);width:100%%" class="grow"></div>
+      <div style="font:700 14px var(--body);margin:14px 0 6px">Ingreso por asunto: 40 €</div>
+      <div style="height:30px;background:var(--petrol);width:60%%" class="grow"></div>
+    </div>
+    <p class="lead rise" style="--i:6;font-size:15.5px;max-width:560px">Al principio cada asunto cuesta más de lo que ingresa. Por eso empezamos con poco presupuesto y dejamos que el orgánico y la reputación bajen el coste.</p>
+  </div>
+</div>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 19</div></div></section>
+<section class="slide t-light" aria-label="MKT"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">04 · Captar clientes · MKT</div>
+<h2 class="rise" style="--i:1">MKT: marca, confianza y recontacto para que cada cliente cueste menos</h2>
+<div class="grid g2" style="flex:1;min-height:0;margin-top:6px;grid-auto-rows:1fr">
+  <div class="card pet rise" style="--i:2"><h3>Marca y posicionamiento</h3><p>AIBOGADO es una plataforma de intermediación. El abogado se identifica antes de contratar y nunca presentamos la marca como un despacho.</p></div>
+  <div class="card rise" style="--i:3;border-color:var(--vermilion);border-width:4px"><h3>Prueba social</h3><p>Perfil del abogado con colegiación, reseñas verificadas tras cada asunto y una página pública "Cómo seleccionamos a nuestros abogados".</p></div>
+  <div class="card gar rise" style="--i:4"><h3>Recontacto</h3><p>WhatsApp y email a quien consultó y no contrató, con recordatorios de plazos. Automatizado por Álvaro García.</p></div>
+  <div class="card dw rise" style="--i:5"><h3>Referidos y alianzas</h3><p>El cliente satisfecho recomienda. Acuerdos con gestorías, asesorías y asociaciones que reciben consultas legales.</p></div>
+</div>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 20</div></div></section>
+<section class="slide t-light" aria-label="Presupuesto de captación"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">04 · Presupuesto de captación</div>
+<h2 class="rise" style="--i:1">Arrancar con poco y escalar solo cuando los datos lo piden</h2>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:32px;flex:1;min-height:0;margin-top:6px;align-items:start">
+  <div class="rise" style="--i:2"><table>
+    <thead><tr><th style="width:22%">Palanca</th><th style="width:34%">Inicio, meses 1 a 3</th><th>Escalada, mes 12 realista</th></tr></thead>
+    <tbody>
+    <tr><td><b>Abogados</b></td><td>0 €: red personal y referidos</td><td>Dentro de operaciones y referidos, sin partida propia en el modelo</td></tr>
+    <tr><td><b>Orgánico</b></td><td>0 € en caja: horas de los socios</td><td>Incluido en los 7.000 € de captación mezcla</td></tr>
+    <tr><td><b>ADS</b></td><td>De 600 a 1.000 € al mes en Meta Ads</td><td>Meta Ads, Google Ads y remarketing, hasta 7.000 € al mes en total</td></tr>
+    <tr><td><b>MKT</b></td><td>0 €: automatizaciones de Álvaro García</td><td>Reseñas, recontacto y referidos, con coste de IA y WhatsApp de 800 €</td></tr>
+    <tr class="tot"><td>Total</td><td>Unos 1.000 € al mes</td><td>7.000 € de captación al mes</td></tr>
+    </tbody></table></div>
+  <div>
+    <div class="eyebrow rise" style="--i:2;margin-bottom:14px">Captación de clientes al mes</div>
+    <div class="rise" style="--i:3;display:grid;grid-template-columns:96px 1fr;align-items:center;gap:12px;margin-bottom:14px"><div style="font:700 14px var(--body)">Inicio</div><div style="display:flex;align-items:center;gap:10px"><div class="grow" style="height:28px;width:19px;background:var(--vermilion);--i:3"></div><span style="font:700 14px var(--body)">1.000 €</span></div></div><div class="rise" style="--i:4;display:grid;grid-template-columns:96px 1fr;align-items:center;gap:12px;margin-bottom:14px"><div style="font:700 14px var(--body)">Pesimista</div><div style="display:flex;align-items:center;gap:10px"><div class="grow" style="height:28px;width:92px;background:var(--dw40);--i:4"></div><span style="font:700 14px var(--body)">4.800 €</span></div></div><div class="rise" style="--i:5;display:grid;grid-template-columns:96px 1fr;align-items:center;gap:12px;margin-bottom:14px"><div style="font:700 14px var(--body)">Realista</div><div style="display:flex;align-items:center;gap:10px"><div class="grow" style="height:28px;width:134px;background:var(--petrol);--i:5"></div><span style="font:700 14px var(--body)">7.000 €</span></div></div><div class="rise" style="--i:6;display:grid;grid-template-columns:96px 1fr;align-items:center;gap:12px;margin-bottom:14px"><div style="font:700 14px var(--body)">Optimista</div><div style="display:flex;align-items:center;gap:10px"><div class="grow" style="height:28px;width:240px;background:var(--deep-well);--i:6"></div><span style="font:700 14px var(--body)">12.500 €</span></div></div>
+    <p class="note rise" style="--i:7">Pesimista, realista y optimista son los costes del mes 12 del modelo. Hipótesis de trabajo.</p>
+  </div>
+</div>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 21</div></div></section>
+<section class="slide t-light" aria-label="Potencial, riesgos y diferencias"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">Visión de conjunto</div>
+<h2 class="rise" style="--i:1">Hay mercado y hay hueco, pero la confianza y el cobro son lo que se juega</h2>
+<div class="grid g3" style="flex:1;min-height:0;margin-top:6px"><div class="card pet rise" style="--i:2;padding:22px 24px;display:flex;flex-direction:column;gap:12px"><span class="pill" style="align-self:flex-start;color:inherit">Potencial</span><h3 style="font-size:16px">Un sector grande con abogados que necesitan clientes</h3><ul class="dl" style="--bul:currentColor;font-size:14.5px;gap:10px"><li><div><b>Facturación al alza:</b> los servicios jurídicos crecieron más de un 30 % entre 2018 y 2023.</div></li><li><div><b>Oferta saturada:</b> unas 170.000 personas ocupadas, así que captar clientes es el problema del abogado.</div></li><li><div><b>Tiempo sin facturar:</b> el 41,9 % de los abogados dice que menos de la mitad de su tiempo es facturable.</div></li><li><div><b>Crecimiento por piezas:</b> cada materia y provincia nueva repite el mismo modelo con ingresos recurrentes.</div></li></ul></div><div class="card gar rise" style="--i:3;padding:22px 24px;display:flex;flex-direction:column;gap:12px"><span class="pill" style="align-self:flex-start;color:inherit">Riesgos</span><h3 style="font-size:16px">Lo que puede frenar el proyecto</h3><ul class="dl" style="--bul:currentColor;font-size:14.5px;gap:10px"><li><div><b>Cobro y deontología:</b> las comisiones por captación se sancionan, por eso va cuota fija más precio por asunto.</div></li><li><div><b>Datos sensibles:</b> el cliente cuenta su caso por WhatsApp y hay que cumplir RGPD.</div></li><li><div><b>Dos mercados a la vez:</b> sin abogados no hay clientes y sin clientes no hay abogados.</div></li><li><div><b>Competencia por SEO:</b> los directorios ya consolidados ocupan las búsquedas por ciudad.</div></li></ul></div><div class="card dw rise" style="--i:4;padding:22px 24px;display:flex;flex-direction:column;gap:12px"><span class="pill" style="align-self:flex-start;color:inherit">Diferencias</span><h3 style="font-size:16px">Frente a directorios, despachos y servicios online</h3><ul class="dl" style="--bul:currentColor;font-size:14.5px;gap:10px"><li><div><b>Directorios y marketplaces:</b> el cliente busca y compara en una lista. Aquí cuenta su caso y se le asigna un abogado.</div></li><li><div><b>Compromiso medible:</b> primera respuesta en menos de 2 h con reasignación y penalización.</div></li><li><div><b>Sin comisión:</b> el precio es fijo por asunto aceptado, no un porcentaje sobre honorarios.</div></li><li><div><b>Marca neutral y multimateria:</b> no es un despacho, y cada materia se abre solo con cobertura.</div></li></ul></div></div>
+<p class="note rise" style="--i:5">Datos del sector: informe de la Abogacía Española (oct. 2025) y estudio de Wolters Kluwer (ene. 2026). La comparación con otros negocios es por categorías y está pendiente de un análisis de competidores plaza por plaza. Hipótesis de trabajo.</p>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 22</div></div></section>
+<section class="slide t-vermilion" aria-label="Seccion Plan y riesgos"><div class="stage"><div class="op-num rise" style="--i:0">05</div><h2 class="op-title rise" style="--i:2">Plan y riesgos</h2><p class="op-sub rise" style="--i:3">Fases, puertas de paso y decisiones</p><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 23</div></div></section>
+<section class="slide t-light" aria-label="Plan en fases"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">05 · Plan</div>
+<h2 class="rise" style="--i:1">Cada fase solo se abre si cumple su puerta de paso</h2>
+<figure class="fig rise" style="--i:2;margin-top:8px">
+<svg viewBox="0 0 1152 350" role="img" aria-label="Plan en tres fases con dos puertas de paso: preparar, piloto y escalar">
+<defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah " d="M0 0L10 5L0 10z"/></marker></defs>
+<g class="node"><rect class="n " x="0" y="0" width="330" height="232"/><text class="sh" x="22" y="38" text-anchor="start" >Fase 1 · Preparar</text><text class="ss" x="22" y="60" text-anchor="start" >Mes 1</text><text class="ss" x="22" y="94" text-anchor="start" >Revisión jurídica: Chicharro</text><text class="ss" x="22" y="117" text-anchor="start" >Agente y automatización: García</text><text class="ss" x="22" y="140" text-anchor="start" >Plataforma, marca y web: García</text><text class="ss" x="22" y="163" text-anchor="start" >Condiciones para los abogados</text><text class="ss" x="22" y="186" text-anchor="start" >5 abogados de la red personal</text><text class="st" x="22" y="218" text-anchor="start" >Meta: listo para lanzar</text></g><g class="node tw"><rect class="n pet" x="411" y="0" width="330" height="232"/><text class="sh" x="433" y="38" text-anchor="start" style="fill:var(--white)">Fase 2 · Piloto</text><text class="ss" x="433" y="60" text-anchor="start" style="fill:var(--white)">Meses 2 y 3</text><text class="ss" x="433" y="94" text-anchor="start" style="fill:var(--white)">2 materias en 3 provincias</text><text class="ss" x="433" y="117" text-anchor="start" style="fill:var(--white)">20 abogados fundadores</text><text class="ss" x="433" y="140" text-anchor="start" style="fill:var(--white)">800 € al mes en Meta Ads</text><text class="ss" x="433" y="163" text-anchor="start" style="fill:var(--white)">Cuota gratis durante 3 meses</text><text class="ss" x="433" y="186" text-anchor="start" style="fill:var(--white)">Medir respuesta y conversión</text><text class="st" x="433" y="218" text-anchor="start" style="fill:var(--white)">Meta: demostrar el modelo</text></g><g class="node"><rect class="n " x="822" y="0" width="330" height="232"/><text class="sh" x="844" y="38" text-anchor="start" >Fase 3 · Escalar</text><text class="ss" x="844" y="60" text-anchor="start" >Meses 4 a 12</text><text class="ss" x="844" y="94" text-anchor="start" >Abrir materia a materia</text><text class="ss" x="844" y="117" text-anchor="start" >SEO por problema y ciudad</text><text class="ss" x="844" y="140" text-anchor="start" >Google Ads y remarketing</text><text class="ss" x="844" y="163" text-anchor="start" >Puntuación de calidad de abogados</text><text class="ss" x="844" y="186" text-anchor="start" >Cobertura por capas</text><text class="st" x="844" y="218" text-anchor="start" >Meta: 240 asuntos al mes</text></g>
+<polygon class="n verm" points="370,96 390,116 370,136 350,116"/>
+<polygon class="n verm" points="781,96 801,116 781,136 761,116"/>
+<path class="e" d="M330 116H348" marker-end="url(#pa)"/>
+<path class="e" d="M390 116H409" marker-end="url(#pa)"/>
+<path class="e" d="M741 116H759" marker-end="url(#pa)"/>
+<path class="e" d="M801 116H820" marker-end="url(#pa)"/>
+<path class="e dash" d="M370 138V256"/>
+<path class="e dash" d="M781 138V256"/>
+<text class="sh" x="370" y="282" text-anchor="middle" >Puerta 1</text><text class="ss" x="370" y="304" text-anchor="middle" >Dictamen deontológico favorable</text><text class="ss" x="370" y="324" text-anchor="middle" >Agente probado con casos reales</text><text class="sh" x="781" y="282" text-anchor="middle" >Puerta 2</text><text class="ss" x="781" y="304" text-anchor="middle" >85 % de respuestas en menos de 2 h</text><text class="ss" x="781" y="324" text-anchor="middle" >8 % de conversaciones a asunto aceptado</text>
+</svg><figcaption>Indicadores semanales: tiempo de primera respuesta, porcentaje que cumple las 2 horas, conversión a asunto aceptado, abogados activos por materia y provincia, y coste de captación por asunto aceptado.</figcaption></figure>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 24</div></div></section>
+<section class="slide t-light" aria-label="Riesgos"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">05 · Riesgos</div>
+<h2 class="rise" style="--i:1">El modelo de cobro y los datos sensibles se validan antes de captar al primer abogado</h2>
+<div class="rise" style="--i:2;margin-top:4px"><table>
+<thead><tr><th style="width:21%%">Riesgo</th><th style="width:46%%">Por qué importa</th><th>Quién lo resuelve</th></tr></thead>
+<tbody>
+<tr><td><b>Deontología del cobro</b></td><td>El Código Deontológico sanciona al abogado que paga comisiones por captación o recomendación y los colegios no tienen una postura única.</td><td>Chicharro: dictamen sobre cuota fija y precio fijo por asunto</td></tr>
+<tr><td><b>RGPD y datos sensibles</b></td><td>Los casos incluyen salud, antecedentes o violencia y el agente los recibe si el cliente los cuenta.</td><td>Chicharro: textos y base legal. García: aviso en el chat y consentimiento</td></tr>
+<tr><td><b>Cobertura insuficiente</b></td><td>Con pocos abogados por materia se incumplen las 2 horas.</td><td>Ambos: abogados fundadores y apertura materia a materia</td></tr>
+<tr><td><b>Cumplimiento de 2 horas</b></td><td>Un abogado que no responde estropea la experiencia aunque haya reasignación.</td><td>García: medición semanal y reasignación automática</td></tr>
+<tr><td><b>Captación cara al inicio</b></td><td>Cada asunto cuesta 67 € de captación frente a 40 € de ingreso.</td><td>García: empezar con 800 € al mes y escalar con datos</td></tr>
+<tr><td><b>Dependencia de WhatsApp</b></td><td>Un cambio de política de la plataforma puede limitar al agente.</td><td>García: revisar condiciones para bots de IA y mantener un formulario web</td></tr>
+</tbody></table></div>
+<p class="note rise" style="--i:3;margin-top:6px">Información de trabajo, no asesoramiento jurídico. Fuentes: Consejo General de la Abogacía Española (abogacia.es), Revista Abogados del CGAE y guía de servicios jurídicos digitales de la UC3M.</p>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 25</div></div></section>
+<section class="slide t-petrol" aria-label="Seccion Visión unicornio"><div class="stage"><div class="op-num rise" style="--i:0">06</div><h2 class="op-title rise" style="--i:2">Visión unicornio</h2><p class="op-sub rise" style="--i:3">Qué tendría que pasar para valer 1.000 M€</p><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 26</div></div></section>
+<section class="slide t-light" aria-label="La cuenta del unicornio"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">06 · Visión unicornio</div>
+<h2 class="rise" style="--i:1">Valer 1.000 M€ exige unos 100 M€ de ingresos recurrentes, y el cobro por asunto no basta</h2>
+<div style="display:flex;gap:0;margin-top:10px;width:100%"><div class="grow" style="--i:2;flex:24 1 0;min-width:0;background:var(--petrol);color:var(--white);padding:16px 16px 18px;display:flex;flex-direction:column;justify-content:space-between;height:170px"><div style="font:800 34px/1 var(--display);letter-spacing:-.03em">24 M€</div><div><div style="font:700 15px/1.25 var(--body)">Software para el abogado</div><div style="font:300 13.5px/1.35 var(--body);margin-top:6px">20.000 abogados a 99 € al mes</div></div></div><div class="grow" style="--i:3;flex:30 1 0;min-width:0;background:var(--vermilion);color:var(--deep-well);padding:16px 16px 18px;display:flex;flex-direction:column;justify-content:space-between;height:170px"><div style="font:800 34px/1 var(--display);letter-spacing:-.03em">30 M€</div><div><div style="font:700 15px/1.25 var(--body)">Precio por asunto</div><div style="font:300 13.5px/1.35 var(--body);margin-top:6px">500.000 asuntos al año a 60 €</div></div></div><div class="grow" style="--i:4;flex:15 1 0;min-width:0;background:var(--garnet);color:var(--white);padding:16px 16px 18px;display:flex;flex-direction:column;justify-content:space-between;height:170px"><div style="font:800 34px/1 var(--display);letter-spacing:-.03em">15 M€</div><div><div style="font:700 15px/1.25 var(--body)">Empresas y aseguradoras</div><div style="font:300 13.5px/1.35 var(--body);margin-top:6px">Contratos B2B de consulta legal</div></div></div><div class="grow" style="--i:5;flex:30 1 0;min-width:0;background:var(--deep-well);color:var(--ww);padding:16px 16px 18px;display:flex;flex-direction:column;justify-content:space-between;height:170px"><div style="font:800 34px/1 var(--display);letter-spacing:-.03em">30 M€</div><div><div style="font:700 15px/1.25 var(--body)">Hispanoamérica</div><div style="font:300 13.5px/1.35 var(--body);margin-top:6px">El mismo motor en otros países</div></div></div></div>
+<div class="grid g3" style="margin-top:14px">
+  <div class="card rise" style="--i:6"><h3>Por qué 100 M€</h3><p>Con un múltiplo de 10 a 12 veces los ingresos recurrentes, 1.000 M€ de valoración piden entre 80 y 100 M€ al año.</p></div>
+  <div class="card rise" style="--i:7"><h3>Por qué no basta lo actual</h3><p>A 40 € por asunto harían falta 2,5 millones de asuntos al año solo con el cobro por caso.</p></div>
+  <div class="card verm rise" style="--i:8"><h3>Qué cambia</h3><p>Hay que sumar software, mayor valor por asunto, empresas como canal y más países.</p></div>
+</div>
+<p class="note rise" style="--i:9;margin-top:4px">Reparto ilustrativo, no es una previsión. Referencia de múltiplo: Clio, valorada en 5.000 M$ con unos 400 M$ de ingresos recurrentes (Sacra).</p>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 27</div></div></section>
+<section class="slide t-light" aria-label="Seis palancas"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">06 · Visión unicornio</div>
+<h2 class="rise" style="--i:1">Seis palancas convierten un directorio con derivación en una plataforma grande</h2>
+<div class="grid g3" style="flex:1;min-height:0;margin-top:6px;grid-auto-rows:1fr"><div class="card pet rise" style="--i:2;padding:18px 22px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span class="pill" style="color:inherit;padding:4px 10px">1</span></div><h3 style="font-size:15px;margin-bottom:6px">Software para el abogado</h3><p style="font-size:14px">Agenda, CRM, facturación y borradores con IA. La cuota sube de 39 a unos 99 € al mes.</p></div><div class="card  rise" style="--i:3;padding:18px 22px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span class="pill" style="color:inherit;padding:4px 10px">2</span></div><h3 style="font-size:15px;margin-bottom:6px">Más valor por asunto</h3><p style="font-size:14px">Precio por materia y por importe del caso, por ejemplo de 40 a 150 € en materias de alto honorario.</p></div><div class="card gar rise" style="--i:4;padding:18px 22px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span class="pill" style="color:inherit;padding:4px 10px">3</span></div><h3 style="font-size:15px;margin-bottom:6px">Empresas y aseguradoras</h3><p style="font-size:14px">Gestorías, aseguradoras y empleadores ofrecen la consulta legal como beneficio y se convierten en canal.</p></div><div class="card  rise" style="--i:5;padding:18px 22px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span class="pill" style="color:inherit;padding:4px 10px">4</span></div><h3 style="font-size:15px;margin-bottom:6px">Hispanoamérica</h3><p style="font-size:14px">El mismo motor con un abogado local por país. Cada país tiene su propia regulación.</p></div><div class="card dw rise" style="--i:6;padding:18px 22px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span class="pill" style="color:inherit;padding:4px 10px">5</span></div><h3 style="font-size:15px;margin-bottom:6px">Despacho híbrido de IA</h3><p style="font-size:14px">Un despacho propio y regulado que resuelve lo rutinario con IA y revisión humana. En España exige validar la forma societaria.</p></div><div class="card verm rise" style="--i:7;padding:18px 22px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span class="pill" style="color:inherit;padding:4px 10px">6</span></div><h3 style="font-size:15px;margin-bottom:6px">Foso de datos</h3><p style="font-size:14px">Qué pregunta la gente, dónde y cuánto está dispuesta a pagar. Es un activo que nadie más tiene ordenado.</p></div></div>
+<p class="note rise" style="--i:8">Cifras de referencia de mercado: Clio, unos 500 M$ de ingresos recurrentes con software de gestión para despachos; Lawhive, 60 M$ levantados en 2026 para despachos de consumo apoyados en IA; Crosby, 60 M$ de serie B. Todo lo demás son hipótesis.</p>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 28</div></div></section>
+<section class="slide t-light" aria-label="Ruta en cuatro etapas"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">06 · Visión unicornio</div>
+<h2 class="rise" style="--i:1">Cuatro etapas, y cada una solo empieza si la anterior cumple su puerta</h2>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;flex:1;min-height:0;margin-top:4px"><div class="card  rise" style="--i:2;height:300px;display:flex;flex-direction:column;gap:8px;padding:16px 18px;overflow:hidden"><span class="pill" style="align-self:flex-start;color:inherit;padding:4px 10px">1</span><h3 style="font-size:15px">Validar</h3><div style="font:700 13px var(--body)">Año 1 · 0,1 a 0,2 M€</div><ul class="dl" style="--bul:currentColor;font-size:13.5px;gap:6px"><li><div>150 abogados de pago</div></li><li><div>240 asuntos al mes</div></li><li><div>Inversión baja y caja propia</div></li></ul></div><div class="card pet rise" style="--i:3;height:350px;display:flex;flex-direction:column;gap:8px;padding:16px 18px;overflow:hidden"><span class="pill" style="align-self:flex-start;color:inherit;padding:4px 10px">2</span><h3 style="font-size:15px">Dominar España</h3><div style="font:700 13px var(--body)">Años 2 y 3 · 5 M€</div><ul class="dl" style="--bul:currentColor;font-size:13.5px;gap:6px"><li><div>5.000 abogados</div></li><li><div>Capa de software en marcha</div></li><li><div>Primera ronda de capital</div></li></ul></div><div class="card gar rise" style="--i:4;height:400px;display:flex;flex-direction:column;gap:8px;padding:16px 18px;overflow:hidden"><span class="pill" style="align-self:flex-start;color:inherit;padding:4px 10px">3</span><h3 style="font-size:15px">Producto y empresas</h3><div style="font:700 13px var(--body)">Años 3 y 4 · 15 M€</div><ul class="dl" style="--bul:currentColor;font-size:13.5px;gap:6px"><li><div>Aseguradoras y gestorías</div></li><li><div>Precio por tipo de asunto</div></li><li><div>Serie A</div></li></ul></div><div class="card dw rise" style="--i:5;height:450px;display:flex;flex-direction:column;gap:8px;padding:16px 18px;overflow:hidden"><span class="pill" style="align-self:flex-start;color:inherit;padding:4px 10px">4</span><h3 style="font-size:15px">Hispanoamérica</h3><div style="font:700 13px var(--body)">Año 5 en adelante · 30 a 100 M€</div><ul class="dl" style="--bul:currentColor;font-size:13.5px;gap:6px"><li><div>Dos o tres países</div></li><li><div>Despacho híbrido de IA</div></li><li><div>Camino a 100 M€</div></li></ul></div></div>
+<p class="note rise" style="--i:7">Ingresos anuales aproximados al final de cada etapa. Hipótesis de trabajo: la etapa 1 sale del modelo de esta presentación (de 0,1 a 0,2 M€ al año) y las siguientes son objetivos, no previsiones.</p>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 29</div></div></section>
+<section class="slide t-light" aria-label="Plan de acción del primer año"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise">06 · Plan de acción</div>
+<h2 class="rise" style="--i:1">En el primer año hay seis acciones que mantienen abierta la opción unicornio</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px"><div class="rise" style="--i:2;display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:center;border:2px solid var(--deep-well);background:var(--white);padding:9px 14px"><div style="font:800 22px/44px var(--display);text-align:center;height:44px;background:var(--vermilion);color:var(--deep-well)">1</div><div><div style="font:800 14px/1.3 var(--display)">Fijar una métrica norte</div><div style="font:300 14px/1.4 var(--body);margin-top:3px">Asuntos aceptados por semana y abogados que siguen activos a los 90 días. Se mide desde el primer día.</div></div></div><div class="rise" style="--i:3;display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:center;border:2px solid var(--deep-well);background:var(--white);padding:9px 14px"><div style="font:800 22px/44px var(--display);text-align:center;height:44px;background:var(--vermilion);color:var(--deep-well)">2</div><div><div style="font:800 14px/1.3 var(--display)">Guardar la demanda ordenada</div><div style="font:300 14px/1.4 var(--body);margin-top:3px">Materia, provincia, urgencia y resultado de cada consulta, con base legal y consentimiento del cliente.</div></div></div><div class="rise" style="--i:4;display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:center;border:2px solid var(--deep-well);background:var(--white);padding:9px 14px"><div style="font:800 22px/44px var(--display);text-align:center;height:44px;background:var(--vermilion);color:var(--deep-well)">3</div><div><div style="font:800 14px/1.3 var(--display)">Diseñar el panel del abogado como producto</div><div style="font:300 14px/1.4 var(--body);margin-top:3px">Agenda, casos y facturación en una sola pantalla. Es la base de la capa de software.</div></div></div><div class="rise" style="--i:5;display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:center;border:2px solid var(--deep-well);background:var(--white);padding:9px 14px"><div style="font:800 22px/44px var(--display);text-align:center;height:44px;background:var(--vermilion);color:var(--deep-well)">4</div><div><div style="font:800 14px/1.3 var(--display)">Probar precios por materia</div><div style="font:300 14px/1.4 var(--body);margin-top:3px">En el piloto, 40 € frente a 80 € en una materia de más honorario, y comparar aceptación.</div></div></div><div class="rise" style="--i:6;display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:center;border:2px solid var(--deep-well);background:var(--white);padding:9px 14px"><div style="font:800 22px/44px var(--display);text-align:center;height:44px;background:var(--vermilion);color:var(--deep-well)">5</div><div><div style="font:800 14px/1.3 var(--display)">Pedir dictámenes a Álvaro Chicharro</div><div style="font:300 14px/1.4 var(--body);margin-top:3px">Despacho híbrido, sociedad con capital externo y apertura de un segundo país.</div></div></div><div class="rise" style="--i:7;display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:center;border:2px solid var(--deep-well);background:var(--white);padding:9px 14px"><div style="font:800 22px/44px var(--display);text-align:center;height:44px;background:var(--vermilion);color:var(--deep-well)">6</div><div><div style="font:800 14px/1.3 var(--display)">Preparar la primera ronda</div><div style="font:300 14px/1.4 var(--body);margin-top:3px">Documentación, métricas del piloto y lista de inversores solo si se supera la puerta 2.</div></div></div></div>
+<div class="rise" style="--i:9;margin-top:6px;display:flex;gap:12px;align-items:center"><span class="pill fill-d">Señal de parada</span><span style="font:400 14px/1.4 var(--body)">Si en el mes 12 el coste de captación por asunto sigue por encima del ingreso, se replantea el modelo antes de pedir capital.</span></div>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 30</div></div></section>
+<section class="slide t-dark" aria-label="Siguiente paso"><div class="stage">
+<div class="ct">
+<div class="eyebrow rise" style="color:var(--dw20)">Siguiente paso</div>
+<h2 class="rise" style="--i:1;color:var(--ww)">Cinco decisiones para arrancar el mes de preparación</h2>
+<div style="display:grid;gap:10px;margin-top:4px"><div class="rise" style="--i:2;display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:center;border:2px solid var(--dw60);padding:12px 18px"><div style="font:800 26px/56px var(--display);text-align:center;height:56px;border:2px solid var(--ww);color:var(--ww)">1</div><div><div style="font:800 15px/1.3 var(--display);color:var(--ww)">Reparto societario y roles</div><div style="font:300 15.5px/1.4 var(--body);margin-top:4px;color:var(--ww)">Qué parte tiene Álvaro García, qué parte Álvaro Chicharro y cómo se reconocen las aportaciones en especie.</div></div></div><div class="rise" style="--i:3;display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:center;border:2px solid var(--dw60);padding:12px 18px"><div style="font:800 26px/56px var(--display);text-align:center;height:56px;border:2px solid var(--ww);color:var(--ww)">2</div><div><div style="font:800 15px/1.3 var(--display);color:var(--ww)">Dictamen deontológico</div><div style="font:300 15.5px/1.4 var(--body);margin-top:4px;color:var(--ww)">Validar la cuota mensual más el precio fijo por asunto antes de enviar nada a los abogados.</div></div></div><div class="rise" style="--i:4;display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:center;border:2px solid var(--dw60);padding:12px 18px"><div style="font:800 26px/56px var(--display);text-align:center;height:56px;border:2px solid var(--ww);color:var(--ww)">3</div><div><div style="font:800 15px/1.3 var(--display);color:var(--ww)">Materias y provincias del piloto</div><div style="font:300 15.5px/1.4 var(--body);margin-top:4px;color:var(--ww)">Elegir las 2 materias y las 3 provincias donde se prueba el modelo.</div></div></div><div class="rise" style="--i:5;display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:center;border:2px solid var(--dw60);padding:12px 18px"><div style="font:800 26px/56px var(--display);text-align:center;height:56px;border:2px solid var(--ww);color:var(--ww)">4</div><div><div style="font:800 15px/1.3 var(--display);color:var(--ww)">Abogados fundadores</div><div style="font:300 15.5px/1.4 var(--body);margin-top:4px;color:var(--ww)">Lista de 20 abogados con horario y materia para entrar con 3 meses de cuota gratis.</div></div></div><div class="rise" style="--i:6;display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:center;border:2px solid var(--dw60);padding:12px 18px"><div style="font:800 26px/56px var(--display);text-align:center;height:56px;border:2px solid var(--ww);color:var(--ww)">5</div><div><div style="font:800 15px/1.3 var(--display);color:var(--ww)">Fecha del piloto</div><div style="font:300 15.5px/1.4 var(--body);margin-top:4px;color:var(--ww)">Cerrarla una vez superada la puerta 1 y con el presupuesto inicial de anuncios aprobado.</div></div></div></div>
+<div class="rise" style="--i:8;margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:20px"><span class="pill fill-v">Todas las cifras se recalculan con los datos del piloto</span></div>
+</div><div class="brand"><span>Algoal</span> <b>Growth</b></div><div class="pg">AIBOGADO · 31</div></div></section>
+</main>
+<div class="nav" role="group" aria-label="Navegación de diapositivas">
+  <button id="prev" type="button" aria-label="Diapositiva anterior">←</button>
+  <span id="count" aria-live="polite">1 / 31</span>
+  <button id="next" type="button" aria-label="Diapositiva siguiente">→</button>
+</div>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var deck = document.getElementById('deck');
+  var slides = deck.querySelectorAll('.slide');
+  var count = document.getElementById('count');
+  var bar = document.getElementById('progress');
+  var cur = 0;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function scale(){
+    var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    document.documentElement.style.setProperty('--s', s);
+  }
+  function fmt(v, signed){
+    var n = Math.round(Math.abs(v)).toLocaleString('de-DE');
+    if (n.length === 4 && n.indexOf('.') < 0) { n = n.slice(0,1) + '.' + n.slice(1); }
+    var sg = v < 0 ? '−' : (signed && v > 0 ? '+' : '');
+    return sg + n;
+  }
+  function runCounters(sl){
+    if (reduce) return;
+    sl.querySelectorAll('.count').forEach(function(el){
+      var to = parseFloat(el.getAttribute('data-to'));
+      var signed = el.getAttribute('data-sign') === '1';
+      var suf = el.getAttribute('data-suf') || '';
+      var t0 = null, dur = 1300;
+      function step(t){
+        if (t0 === null) t0 = t;
+        var p = Math.min(1, (t - t0) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(to * e, signed) + suf;
+        if (p < 1) requestAnimationFrame(step); else el.textContent = fmt(to, signed) + suf;
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  function go(i){
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    deck.scrollTo({left: i * deck.clientWidth, behavior: 'smooth'});
+  }
+  function sync(){
+    var i = Math.round(deck.scrollLeft / deck.clientWidth);
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    count.textContent = (cur + 1) + ' / ' + slides.length;
+    bar.style.width = ((cur + 1) / slides.length * 100) + '%';
+    var sl = slides[cur];
+    if (!sl.classList.contains('on')) { sl.classList.add('on'); runCounters(sl); }
+  }
+  var ticking = false;
+  deck.addEventListener('scroll', function(){
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function(){ sync(); ticking = false; });
+  });
+  document.getElementById('prev').addEventListener('click', function(){ go(cur - 1); });
+  document.getElementById('next').addEventListener('click', function(){ go(cur + 1); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(cur + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') { go(0); }
+    else if (e.key === 'End') { go(slides.length - 1); }
+  });
+  window.addEventListener('resize', function(){ scale(); deck.scrollTo({left: cur * deck.clientWidth}); });
+  scale(); sync();
+
+  /* Caja acumulada: mes 0 = puesta en marcha de 3.000 euros */
+  var D = {
+    pes: [-3000,-4382,-5925,-7638,-9530,-11607,-13877,-16344,-19015,-21893,-24984,-28293,-31823],
+    real:[-3000,-6237,-9454,-12552,-15449,-18078,-20376,-22286,-23757,-24740,-25188,-25058,-24308],
+    low: [-3000,-3930,-5075,-6283,-6477,-6499,-6398,-6069,-5390,-4185,-2173,-84,1924],
+    opt: [-3000,-8644,-13591,-17461,-19948,-20788,-19744,-16601,-11160,-3234,7352,20766,37166]
+  };
+  var W = 1152, H = 400, L = 78, R = 210, T = 16, B = 44, vmax = 40000, vmin = -35000;
+  function x(m){ return L + m / 12 * (W - L - R); }
+  function y(v){ return T + (vmax - v) / (vmax - vmin) * (H - T - B); }
+  function f(v){ return Math.round(v).toLocaleString('de-DE'); }
+  function pts(a){ return a.map(function(v, m){ return x(m).toFixed(1) + ',' + y(v).toFixed(1); }).join(' '); }
+  var s = '';
+  [-30000,-20000,-10000,10000,20000,30000,40000].forEach(function(v){
+    s += '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#CCC0A3" stroke-width="1"/>';
+    s += '<text class="ss" x="'+(L-10)+'" y="'+(y(v)+4)+'" text-anchor="end">'+f(v)+'</text>';
+  });
+  s += '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="#23222C" stroke-width="2" stroke-dasharray="6 5"/>';
+  s += '<text class="ss" x="'+(L-10)+'" y="'+(y(0)+4)+'" text-anchor="end">0</text>';
+  s += '<text class="el" x="'+(L+8)+'" y="'+(y(0)-9)+'">Caja recuperada</text>';
+  s += '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(vmin)+'" y2="'+y(vmin)+'" stroke="#777167" stroke-width="1.5"/>';
+  [0,3,6,9,12].forEach(function(m){
+    s += '<text class="ss" x="'+x(m)+'" y="'+(y(vmin)+24)+'" text-anchor="middle">'+(m === 0 ? 'Inicio' : 'Mes '+m)+'</text>';
+  });
+  s += '<polyline class="draw" pathLength="1" fill="none" stroke="#A29885" stroke-width="3" points="'+pts(D.pes)+'" style="--i:0"/>';
+  s += '<polyline class="draw" pathLength="1" fill="none" stroke="#23222C" stroke-width="3" points="'+pts(D.opt)+'" style="--i:1"/>';
+  s += '<polyline class="draw" pathLength="1" fill="none" stroke="#16384F" stroke-width="6" points="'+pts(D.real)+'" style="--i:2"/>';
+  s += '<polyline class="draw" pathLength="1" fill="none" stroke="#F25243" stroke-width="7" points="'+pts(D.low)+'" style="--i:3"/>';
+  var rMin = 10, oMin = 5, lMin = 5;
+  s += '<circle class="cell" style="--i:12" cx="'+x(lMin)+'" cy="'+y(D.low[lMin])+'" r="9" fill="#F25243" stroke="#23222C" stroke-width="2"/>';
+  s += '<text class="el" x="'+(x(lMin)-12)+'" y="'+(y(D.low[lMin])-18)+'" text-anchor="start" style="fill:#23222C">Inversión baja: caja máxima \u22126.500 € (mes 5)</text>';
+  s += '<circle class="cell" style="--i:12" cx="'+x(rMin)+'" cy="'+y(D.real[rMin])+'" r="9" fill="#16384F" stroke="#F9F9F8" stroke-width="2"/>';
+  s += '<line x1="'+x(rMin)+'" x2="'+x(rMin)+'" y1="'+(y(D.real[rMin])+11)+'" y2="'+y(-30500)+'" stroke="#23222C" stroke-width="1.5"/>';
+  s += '<text class="el" x="'+(x(rMin)+40)+'" y="'+y(-32300)+'" text-anchor="end">Realista: caja máxima '+f(Math.round(D.real[rMin]/100)*100)+' € (mes '+rMin+')</text>';
+  s += '<circle cx="'+x(oMin)+'" cy="'+y(D.opt[oMin])+'" r="6" fill="#23222C"/>';
+  s += '<line x1="'+x(oMin)+'" x2="'+x(oMin)+'" y1="'+(y(D.opt[oMin])+8)+'" y2="'+y(-24300)+'" stroke="#23222C" stroke-width="1.5"/>';
+  s += '<text class="el" x="'+(x(oMin)+14)+'" y="'+y(-26200)+'" text-anchor="end">Optimista: mínimo '+f(Math.round(D.opt[oMin]/100)*100)+' € (mes '+oMin+')</text>';
+  function end(a, name, big, col){
+    var v = a[12];
+    return '<text style="font:'+(big?800:700)+' '+(big?17:15)+'px var(--'+(big?'display':'body')+');fill:'+col+'" x="'+(x(12)+14)+'" y="'+(y(v)+5)+'">'+name+': '+(v > 0 ? '+' : '')+f(Math.round(v/100)*100)+' €</text>';
+  }
+  s += '<text style="font:800 15px var(--body);fill:#23222C" x="'+(x(12)+14)+'" y="'+(y(D.low[12])+24)+'">Inversión baja: +1.900 €</text>';
+  s += end(D.opt, 'Optimista', false, '#23222C');
+  s += end(D.real, 'Realista', false, '#16384F');
+  s += end(D.pes, 'Pesimista', false, '#777167');
+  document.getElementById('cashchart').innerHTML = s;
+})();
+</script>
+</body>
+</html>
